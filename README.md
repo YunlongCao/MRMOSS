@@ -33,9 +33,11 @@ global_lrt(fit)
 subset_lrt(fit, list(cardiac = c("CAD", "HF", "AF", "AS")))
 ```
 
+The [tutorial](tutorial/tutorial.md) describes the preparation of the input from GWAS summary statistics and the results step by step.
+
 ## Positive control analysis
 
-`inst/extdata/positive_control` contains the data of the positive control analysis in the MR-MOSS paper. The exposures are LDL cholesterol (`LDL`), systolic blood pressure (`SBP`), lifetime smoking (`SMOKING`), HbA1c (`HBA1C`) and lipoprotein(a) (`LPA`), with instruments selected at P < 5 × 10<sup>-8</sup> and at P < 5 × 10<sup>-7</sup>. The outcomes are nine diseases from FinnGen: coronary artery disease (`CAD`), ischemic stroke (`IS`), peripheral artery disease (`PAD`), abdominal aortic aneurysm (`AAA`), heart failure (`HF`), atrial fibrillation (`AF`), aortic stenosis (`AS`), chronic kidney disease (`CKD`) and type 2 diabetes (`T2D`). The outcome sample size is the mean of the nine FinnGen sample sizes.
+`inst/extdata/positive_control` contains the data of the positive control analysis in the MR-MOSS paper. The exposures are LDL cholesterol (`LDL`), systolic blood pressure (`SBP`), lifetime smoking (`SMOKING`), HbA1c (`HBA1C`) and lipoprotein(a) (`LPA`), with instruments selected at P < 5 × 10<sup>-8</sup> and at P < 5 × 10<sup>-7</sup>. The outcomes are nine diseases from FinnGen: major coronary heart disease events (`CAD`), ischemic stroke (`IS`), peripheral artery disease (`PAD`), abdominal aortic aneurysm (`AAA`), heart failure (`HF`), atrial fibrillation and flutter (`AF`), calcific aortic valve stenosis (`AS`), chronic kidney disease (`CKD`) and type 2 diabetes (`T2D`). The outcome sample size is the mean of the nine FinnGen sample sizes.
 
 The following script fits the ten combinations of exposure and threshold and prints the global P values next to the published values in Supplementary Table 7. It takes a few seconds.
 

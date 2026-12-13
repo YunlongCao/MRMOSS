@@ -16,3 +16,10 @@ statistic and the P value for each outcome.
 \description{
 Outcome-specific tests
 }
+\examples{
+path <- system.file("extdata", "positive_control", package = "MRMOSS")
+data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+fit <- fit_mrmoss(data, R)
+outcome_lrt(fit)
+}

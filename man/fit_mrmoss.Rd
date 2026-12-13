@@ -25,3 +25,10 @@ Estimates the causal effects of the exposure on all outcomes jointly by
 maximum likelihood, using the PX-EM algorithm, and computes the likelihood
 ratio tests for each outcome and for all outcomes together.
 }
+\examples{
+path <- system.file("extdata", "positive_control", package = "MRMOSS")
+data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+fit <- fit_mrmoss(data, R)
+fit
+}

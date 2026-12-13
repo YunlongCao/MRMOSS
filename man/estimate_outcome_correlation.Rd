@@ -17,3 +17,12 @@ correlation matrix if it is not positive definite.
 Computes the correlation between outcomes from the z-scores of variants
 that are not associated with any of the outcomes.
 }
+\examples{
+# z-scores of 5,000 null variants for three outcomes with correlation 0.3
+set.seed(1)
+R <- matrix(0.3, 3, 3, dimnames = list(c("A", "B", "C"), c("A", "B", "C")))
+diag(R) <- 1
+z <- matrix(rnorm(5000 * 3), ncol = 3) \%*\% chol(R)
+colnames(z) <- colnames(R)
+estimate_outcome_correlation(z)
+}

@@ -23,3 +23,9 @@ column \verb{beta_outcome_<name>} for each outcome. The associations are aligned
 to the effect allele and standardized as the z-score divided by the square
 root of the GWAS sample size.
 }
+\examples{
+path <- system.file("extdata", "positive_control", package = "MRMOSS")
+data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+dim(data$Gamma_hat)
+colnames(data$Gamma_hat)
+}

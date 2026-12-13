@@ -19,3 +19,10 @@ statistic and the P value for each set.
 Tests whether the causal effects on a set of outcomes are all zero, with
 the effects on the other outcomes unrestricted.
 }
+\examples{
+path <- system.file("extdata", "positive_control", package = "MRMOSS")
+data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+fit <- fit_mrmoss(data, R)
+subset_lrt(fit, list(cardiac = c("CAD", "HF", "AF", "AS"), metabolic_renal = c("CKD", "T2D")))
+}

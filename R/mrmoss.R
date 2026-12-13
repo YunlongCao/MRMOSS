@@ -23,6 +23,11 @@
 #'   associations `gamma_hat`, the matrix of SNP-outcome associations
 #'   `Gamma_hat` (instruments in rows, outcomes in columns) and the exposure
 #'   and outcome sample sizes `n1` and `n2`.
+#' @examples
+#' path <- system.file("extdata", "positive_control", package = "MRMOSS")
+#' data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+#' dim(data$Gamma_hat)
+#' colnames(data$Gamma_hat)
 #' @export
 read_mrmoss_summary_stats <- function(path) {
   dat <- utils::read.delim(path, check.names = FALSE, stringsAsFactors = FALSE)
@@ -54,6 +59,10 @@ sample_size <- function(x, name) {
 #'
 #' @param path Path to the file.
 #' @return A numeric matrix with the outcome names as row and column names.
+#' @examples
+#' path <- system.file("extdata", "positive_control", package = "MRMOSS")
+#' R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+#' round(R, 2)
 #' @export
 read_outcome_correlation <- function(path) {
   dat <- utils::read.delim(path, check.names = FALSE, stringsAsFactors = FALSE)
@@ -70,6 +79,14 @@ read_outcome_correlation <- function(path) {
 #' @param z Matrix of z-scores with variants in rows and outcomes in columns.
 #' @return The correlation matrix, replaced by the nearest positive definite
 #'   correlation matrix if it is not positive definite.
+#' @examples
+#' # z-scores of 5,000 null variants for three outcomes with correlation 0.3
+#' set.seed(1)
+#' R <- matrix(0.3, 3, 3, dimnames = list(c("A", "B", "C"), c("A", "B", "C")))
+#' diag(R) <- 1
+#' z <- matrix(rnorm(5000 * 3), ncol = 3) %*% chol(R)
+#' colnames(z) <- colnames(R)
+#' estimate_outcome_correlation(z)
 #' @export
 estimate_outcome_correlation <- function(z) {
   R <- stats::cor(as.matrix(z))
@@ -92,6 +109,12 @@ estimate_outcome_correlation <- function(z) {
 #' @param maxiter Maximum number of PX-EM iterations.
 #' @param tol Tolerance for the relative change in the log-likelihood.
 #' @return An object of class `mrmoss_fit`.
+#' @examples
+#' path <- system.file("extdata", "positive_control", package = "MRMOSS")
+#' data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+#' R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+#' fit <- fit_mrmoss(data, R)
+#' fit
 #' @export
 fit_mrmoss <- function(data, R, maxiter = 1e6, tol = 1e-8) {
   if (maxiter < 1 || tol <= 0) stop("maxiter and tol must be positive")
@@ -159,6 +182,12 @@ pxem <- function(model, fixed) {
 #' @param fit An object returned by [fit_mrmoss()].
 #' @return A data frame with the estimated causal effect, the likelihood ratio
 #'   statistic and the P value for each outcome.
+#' @examples
+#' path <- system.file("extdata", "positive_control", package = "MRMOSS")
+#' data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+#' R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+#' fit <- fit_mrmoss(data, R)
+#' outcome_lrt(fit)
 #' @export
 outcome_lrt <- function(fit) {
   data.frame(outcome = fit$outcomes, beta = fit$beta, lrt = fit$lrt,
@@ -172,6 +201,12 @@ outcome_lrt <- function(fit) {
 #' @param fit An object returned by [fit_mrmoss()].
 #' @return A data frame with the degrees of freedom, the likelihood ratio
 #'   statistic and the P value.
+#' @examples
+#' path <- system.file("extdata", "positive_control", package = "MRMOSS")
+#' data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+#' R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+#' fit <- fit_mrmoss(data, R)
+#' global_lrt(fit)
 #' @export
 global_lrt <- function(fit) {
   data.frame(df = length(fit$outcomes), lrt = fit$global_lrt,
@@ -187,6 +222,12 @@ global_lrt <- function(fit) {
 #' @param subsets A named list of character vectors of outcome names.
 #' @return A data frame with the degrees of freedom, the likelihood ratio
 #'   statistic and the P value for each set.
+#' @examples
+#' path <- system.file("extdata", "positive_control", package = "MRMOSS")
+#' data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+#' R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+#' fit <- fit_mrmoss(data, R)
+#' subset_lrt(fit, list(cardiac = c("CAD", "HF", "AF", "AS"), metabolic_renal = c("CKD", "T2D")))
 #' @export
 subset_lrt <- function(fit, subsets) {
   if (!is.list(subsets) || is.null(names(subsets))) stop("subsets must be a named list")

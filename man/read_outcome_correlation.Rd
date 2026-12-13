@@ -16,3 +16,8 @@ A numeric matrix with the outcome names as row and column names.
 Reads a tab-delimited file whose first column holds the outcome names and
 whose remaining columns hold the correlation matrix.
 }
+\examples{
+path <- system.file("extdata", "positive_control", package = "MRMOSS")
+R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+round(R, 2)
+}

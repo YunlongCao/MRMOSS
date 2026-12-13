@@ -16,3 +16,10 @@ statistic and the P value.
 \description{
 Tests whether the causal effects on all outcomes are zero.
 }
+\examples{
+path <- system.file("extdata", "positive_control", package = "MRMOSS")
+data <- read_mrmoss_summary_stats(file.path(path, "LPA_5e-08.tsv.gz"))
+R <- read_outcome_correlation(file.path(path, "outcome_correlation.tsv"))
+fit <- fit_mrmoss(data, R)
+global_lrt(fit)
+}
